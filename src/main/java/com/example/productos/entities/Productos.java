@@ -1,34 +1,42 @@
 package com.example.productos.entities;
 
 public class Productos {
-    private  int id;
+    private  Long id;
     private  String name;
     private  Double  price;
     private String categoria;
 
     public Productos(){
     }
-        public Productos(int id, String name, Double   price, String categoria){
+        public Productos(Long id, String name, Double   price, String categoria){
             this.id = id;
             this.name = name;
             this.price = price;
             this.categoria = categoria;
         }
      
-    public int getId() { return id; }
+    public Long getId() 
+    { return id; }
 
-    public void setId(int id) { this.id = id; }
+    public void setId(Long id)
+     { this.id = id; }
 
-    public String getNombre() { return name; }
+    public String getNombre()
+     { return name; }
 
-    public void setNombre(String name) { this.name =  name; }
+    public void setNombre(String name)
+     { this.name =  name; }
 
-    public Double getPrecio() { return price; }
+    public Double getPrecio() 
+    { return price; }
 
-    public void setPrecio(Double price) { this.price = price; }
+    public void setPrecio(Double price) 
+    { this.price = price; }
 
-    public String getCategoria() { return categoria; }
+    public String getCategoria()
+     { return categoria; }
 
-    public void setCategoria(String categoria) { this.categoria = categoria; }
+    public void setCategoria(String categoria)
+     { this.categoria = categoria; }
 
 }
