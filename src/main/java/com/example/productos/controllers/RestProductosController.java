@@ -2,16 +2,20 @@ package com.example.productos.controllers;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.LongAdder;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.productos.entities.Productos;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 
 
@@ -55,8 +59,8 @@ public class RestProductosController {
 
 
 
-    @GetMapping("/productos/{id}")
-    public Productos getProductos(@PathVariable int id){
+    @GetMapping("/{id}")
+    public Productos getProductos(@PathVariable Long id){
   return  productos.stream().filter(p -> p.getId().equals(id)).findFirst().orElse(null);
     }
    
@@ -68,7 +72,7 @@ public class RestProductosController {
   public String deleteProductos(@PathVariable Long id){
     Productos encontrado = productos.stream().filter(d -> d.getId().equals(id)).findFirst().orElse(null);
     if(encontrado != null){
-        productos.remove(productos);
+        productos.remove(encontrado);
         return "Product was deleted  succesfully";
     }else{
         return "Product not found";
@@ -77,16 +81,32 @@ public class RestProductosController {
       //TODO: process POST request
 
 
-  @PostMapping("/productos")
-  public String addProductos(@RequestBody Productos productos) {
- Long id = productos.stream().mapToLong(Productos::getId).max().orElse(0)+1;
- productos.setId(id);
- productos.add(producto);
-      
-      return "Product was added correctly";
-  }
-  
+  @PostMapping
+ public String addProductos(@RequestBody Productos producto){
+    Long id = productos.stream().mapToLong(Productos::getId).max().orElse(0L)+1;
+    producto.setId(id);
+    productos.add(producto);
+    return "Product was added.";
 
+ }
+
+
+ @PutMapping("/{id}")
+ public String updateProducto(@PathVariable Long id, @RequestBody Productos producto) {
+        Productos  productoToUpdate = productos.stream().filter(d -> d.getId().equals(id)).findFirst().orElse(null);
+    if( productoToUpdate != null){
+        productoToUpdate.setNombre(producto.getNombre());
+        productoToUpdate.setId(producto.getId());
+        productoToUpdate.setPrecio(producto.getPrecio());
+        productoToUpdate.setCategoria(producto.getCategoria());
+
+     
+     return "Empleado actualizado correctament";
+ }else{
+    return "Empleado no encontrado";
+ }
+
+ }
 
 
 
